@@ -1,0 +1,1 @@
+{% extends 'vehicleapp/base.html' %}{% block content %}<p>Are you sure you want to delete <strong>{{ item }}</strong>?</p><form method="post">{% csrf_token %}<button class="btn danger" type="submit">Yes, delete</button><a class="secondary" href="{% url 'item_list' %}">Cancel</a></form>{% endblock %}

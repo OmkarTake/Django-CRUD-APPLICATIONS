@@ -1,0 +1,5 @@
+{% extends 'employeeapp/base.html' %}{% block content %}
+<a href="{% url 'item_create' %}">+ Add Employee</a>
+{% if items %}<table><thead><tr><th>ID</th><th>Full Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Salary</th><th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.full_name }}</td><td>{{ item.email }}</td><td>{{ item.department }}</td><td>{{ item.designation }}</td><td>{{ item.salary }}</td><td><a href="{% url 'item_update' item.pk %}">Edit</a><a class="danger" href="{% url 'item_delete' item.pk %}">Delete</a></td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No records yet. Add your first record.</p>{% endif %}{% endblock %}

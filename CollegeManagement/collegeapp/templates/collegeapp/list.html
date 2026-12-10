@@ -1,0 +1,5 @@
+{% extends 'collegeapp/base.html' %}{% block content %}
+<a href="{% url 'item_create' %}">+ Add Course</a>
+{% if items %}<table><thead><tr><th>ID</th><th>Course Name</th><th>Course Code</th><th>Duration</th><th>Fees</th><th>Department</th><th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.course_name }}</td><td>{{ item.course_code }}</td><td>{{ item.duration }}</td><td>{{ item.fees }}</td><td>{{ item.department }}</td><td><a href="{% url 'item_update' item.pk %}">Edit</a><a class="danger" href="{% url 'item_delete' item.pk %}">Delete</a></td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No records yet. Add your first record.</p>{% endif %}{% endblock %}
