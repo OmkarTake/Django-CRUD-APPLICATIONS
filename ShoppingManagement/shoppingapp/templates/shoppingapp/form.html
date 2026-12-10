@@ -1,0 +1,1 @@
+{% extends 'shoppingapp/base.html' %}{% block content %}<h2>{{ heading }}</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">Save</button><a class="secondary" href="{% url 'item_list' %}">Cancel</a></form>{% endblock %}
