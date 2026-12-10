@@ -1,0 +1,5 @@
+{% extends 'hospitalapp/base.html' %}{% block content %}
+<a href="{% url 'item_create' %}">+ Add Patient</a>
+{% if items %}<table><thead><tr><th>ID</th><th>Patient Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Diagnosis</th><th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.full_name }}</td><td>{{ item.age }}</td><td>{{ item.gender }}</td><td>{{ item.phone }}</td><td>{{ item.diagnosis }}</td><td><a href="{% url 'item_update' item.pk %}">Edit</a><a class="danger" href="{% url 'item_delete' item.pk %}">Delete</a></td></tr>{% endfor %}
+</tbody></table>{% else %}<p>No records yet. Add your first record.</p>{% endif %}{% endblock %}
